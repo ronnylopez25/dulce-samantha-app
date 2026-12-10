@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ds-bg: #FFF8FA;
+    --ds-surface: #FFFFFF;
+    --ds-pink-soft: #F8BBD0;
+    --ds-pink: #F48FB1;
+    --ds-cherry: #D81B60;
+    --ds-cherry-dark: #C2185B;
+    --ds-text: #374151;
+    --ds-muted: #6B7280;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  /* Modo Texto Grande para comodidad de Elvia */
+  html.texto-grande {
+    font-size: 19px;
+  }
+
+  body {
+    background-color: var(--ds-bg);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(248, 187, 208, 0.25) 0%, transparent 38%),
+      radial-gradient(circle at 90% 15%, rgba(244, 143, 177, 0.16) 0%, transparent 35%),
+      radial-gradient(circle at 50% 100%, rgba(252, 228, 236, 0.45) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--ds-text);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Estilo 3D suave y delicado de repostería */
+.card-3d {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBFD 100%);
+  border: 1px solid rgba(244, 143, 177, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 8px 24px -10px rgba(216, 27, 96, 0.14),
+    0 4px 0 -1px rgba(248, 187, 208, 0.42);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 14px 30px -10px rgba(216, 27, 96, 0.18),
+    0 5px 0 -1px rgba(244, 143, 177, 0.5);
+}
+
+.card-soft {
+  background: #FFFFFF;
+  border: 1px solid rgba(244, 143, 177, 0.24);
+  box-shadow: 0 6px 20px -12px rgba(216, 27, 96, 0.14);
+}
+
+.btn-cherry {
+  background: linear-gradient(180deg, #E22A6F 0%, #C2185B 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 4px 0 #9E1248,
+    0 10px 18px -6px rgba(216, 27, 96, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.btn-cherry:hover {
+  filter: brightness(1.04);
+}
+
+.btn-cherry:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 2px 0 #9E1248,
+    0 4px 10px -4px rgba(216, 27, 96, 0.4);
+}
+
+.btn-pastel {
+  background: linear-gradient(180deg, #FFF0F5 0%, #FCE4EC 100%);
+  color: #AD1457;
+  border: 1px solid rgba(244, 143, 177, 0.55);
+  box-shadow: 0 3px 0 rgba(244, 143, 177, 0.35);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn-pastel:hover {
+  background: linear-gradient(180deg, #FCE4EC 0%, #F8BBD0 100%);
+}
+
+.btn-pastel:active {
+  transform: translateY(1px);
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #F8BBD0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F48FB1;
+}
+
+/* Estilos limpios de impresión para Reportes PDF */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .card-3d,
+  .card-soft {
+    box-shadow: none !important;
+    border: 1px solid #E5E7EB !important;
+    break-inside: avoid;
+  }
+
+  main,
+  .overflow-x-auto {
+    overflow: visible !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  @page {
+    margin: 10mm;
+    size: auto;
+  }
+}
