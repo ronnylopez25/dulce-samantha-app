@@ -102,7 +102,7 @@ interface AppContextValue {
   uploadFotoReferencia: (file: File) => Promise<string>;
 
   // Mutaciones Gastos
-  saveGasto: (gasto: Omit<Gasto, 'id'> & { id?: string }) => Promise<void>;
+  saveGasto: (gasto: Omit<Gasto, 'id'> & { id?: string }) => Promise<Gasto>;
   deleteGasto: (id: string) => Promise<void>;
 
   // Mutaciones Videotutoriales
@@ -1452,24 +1452,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Gastos
-  const saveGasto = async (gastoData: Omit<Gasto, 'id'> & { id?: string }) => {
+  const saveGasto = async (gastoData: Omit<Gasto, 'id'> & { id?: string }): Promise<Gasto> => {
     if (demoMode || simulationModeRef.current) {
       if (gastoData.id) {
         const next = gastos.map((g) => (g.id === gastoData.id ? { ...g, ...gastoData } : g));
+        const found = next.find((g) => g.id === gastoData.id)!;
         setGastos(next);
         persistDemoState({ gastos: next });
         showToast('Gasto actualizado');
-        return;
+        return found;
       }
       const created: Gasto = { ...gastoData, id: genLocalId('gasto') };
       const next = [created, ...gastos].sort((a, b) => b.fecha.localeCompare(a.fecha));
       setGastos(next);
       persistDemoState({ gastos: next });
       showToast('Gasto registrado 🧾');
-      return;
+      return created;
     }
 
-    if (!supabase) return;
+    if (!supabase) throw new Error('Supabase no configurado');
     const payload = {
       fecha: gastoData.fecha,
       categoria: gastoData.categoria,
@@ -1499,6 +1500,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
       setGastos((prev) => prev.map((g) => (g.id === saved.id ? saved : g)));
       showToast('Gasto actualizado');
+      return saved;
     } else {
       const { data, error } = await supabase.from('gastos').insert(payload).select().single();
       if (error) throw error;
@@ -1510,6 +1512,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
       setGastos((prev) => [saved, ...prev].sort((a, b) => b.fecha.localeCompare(a.fecha)));
       showToast('Gasto registrado 🧾');
+      return saved;
     }
   };
 

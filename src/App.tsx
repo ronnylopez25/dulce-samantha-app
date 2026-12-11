@@ -83,7 +83,7 @@ const AppShell: React.FC = () => {
 
       <WelcomeTour onNavigate={setActiveTab} />
       <RobotAutoTour onNavigate={setActiveTab} />
-      <GeminiAssistant currentTab={activeTab} />
+      <GeminiAssistant currentTab={activeTab} onNavigate={setActiveTab} />
       <StarRain active={starRainActive} />
     </>
   );
