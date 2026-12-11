@@ -217,10 +217,13 @@ CONTEXTO ACTUAL DEL NEGOCIO (EN VIVO):
 ${ctxJson}`;
 }
 
-async function callGeminiEndpoint(url: string, body: unknown) {
+async function callGeminiEndpoint(url: string, apiKey: string, body: unknown) {
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
     body: JSON.stringify(body),
   });
   const text = await res.text();
@@ -243,7 +246,7 @@ export default async function handler(req: any, res: any) {
     return res.status(503).json({
       error: 'GEMINI_NOT_CONFIGURED',
       message:
-        'Falta configurar GEMINI_API_KEY (clave de Google AI Studio AIzaSy... o Vertex AI) en las variables de entorno de Vercel.',
+        'Falta configurar GEMINI_API_KEY de Google AI Studio en las variables de entorno de Vercel.',
     });
   }
 
@@ -267,22 +270,31 @@ export default async function handler(req: any, res: any) {
       },
     };
 
-    const aiStudioUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
-    const vertexExpressUrl = `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
+    // Usar Google AI Studio (generativelanguage.googleapis.com) con header x-goog-api-key
+    // Compatible con las claves modernas AQ.* y AIza* sin requerir facturación.
+    const candidateModels = [
+      'gemini-flash-latest',
+      'gemini-3.5-flash',
+      'gemini-3-flash-preview',
+    ];
 
-    // Soportar automáticamente tanto claves de Vertex AI Express (AQ.*) como de Google AI Studio (AIza*)
-    const primaryUrl = apiKey.startsWith('AQ.') ? vertexExpressUrl : aiStudioUrl;
-    const secondaryUrl = apiKey.startsWith('AQ.') ? aiStudioUrl : vertexExpressUrl;
+    let result = await callGeminiEndpoint(
+      `https://generativelanguage.googleapis.com/v1beta/models/${candidateModels[0]}:generateContent`,
+      apiKey,
+      payload
+    );
 
-    let result = await callGeminiEndpoint(primaryUrl, payload);
-    if (!result.ok && (result.status === 400 || result.status === 401 || result.status === 403 || result.status === 404)) {
-      const retry = await callGeminiEndpoint(secondaryUrl, payload);
-      if (retry.ok) {
-        result = retry;
+    if (!result.ok && (result.status === 404 || result.status === 429 || result.status === 503)) {
+      for (const fallbackModel of candidateModels.slice(1)) {
+        const retry = await callGeminiEndpoint(
+          `https://generativelanguage.googleapis.com/v1beta/models/${fallbackModel}:generateContent`,
+          apiKey,
+          payload
+        );
+        if (retry.ok) {
+          result = retry;
+          break;
+        }
       }
     }
 
@@ -291,7 +303,7 @@ export default async function handler(req: any, res: any) {
         error: 'GEMINI_API_ERROR',
         message:
           result.json?.error?.message ||
-          'Error al conectar con Gemini. Verifica que GEMINI_API_KEY sea una clave válida de Google AI Studio (AIzaSy...) o Vertex AI Express.',
+          'Error al conectar con Gemini. Verifica tu GEMINI_API_KEY en Vercel.',
         detail: result.json,
       });
     }
