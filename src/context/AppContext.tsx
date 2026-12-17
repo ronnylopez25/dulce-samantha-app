@@ -361,7 +361,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       descripcion: 'Especialidad de Dulce Samantha con cubierta cremosa de quesito.',
       porciones: '12-15 porciones',
       tipo_costo_indirecto: 'porcentaje',
-      costo_indirecto_valor: 20,
+      costo_indirecto_valor: 0,
       costo_empaque_usd: 1.85,
       margen_ganancia_pct: 80,
       precio_venta_manual_usd: 22,

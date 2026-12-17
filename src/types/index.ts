@@ -19,7 +19,6 @@ export type EstadoEncargo =
 export type CategoriaGasto =
   | 'Ingredientes'
   | 'Empaques'
-  | 'Gas/Servicios'
   | 'Delivery/Transporte'
   | 'Otros';
 
@@ -176,7 +175,6 @@ export const METODOS_PAGO: MetodoPago[] = [
 export const CATEGORIAS_GASTO: CategoriaGasto[] = [
   'Ingredientes',
   'Empaques',
-  'Gas/Servicios',
   'Delivery/Transporte',
   'Otros',
 ];

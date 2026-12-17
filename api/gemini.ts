@@ -94,7 +94,7 @@ const TOOL_DECLARATIONS = [
         },
         categoria: {
           type: 'STRING',
-          enum: ['Ingredientes', 'Empaques', 'Gas/Servicios', 'Delivery/Transporte', 'Otros'],
+          enum: ['Ingredientes', 'Empaques', 'Delivery/Transporte', 'Otros'],
           description: 'Categoría del gasto.',
         },
         metodo_pago: {

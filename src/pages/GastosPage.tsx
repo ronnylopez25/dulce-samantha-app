@@ -32,7 +32,6 @@ interface GastosPageProps {
 const CAT_COLORS: Record<CategoriaGasto, string> = {
   Ingredientes: 'bg-pink-100 text-[#AD1457] border-pink-200',
   Empaques: 'bg-amber-100 text-amber-900 border-amber-200',
-  'Gas/Servicios': 'bg-sky-100 text-sky-900 border-sky-200',
   'Delivery/Transporte': 'bg-violet-100 text-violet-900 border-violet-200',
   Otros: 'bg-gray-100 text-gray-700 border-gray-200',
 };
@@ -179,7 +178,7 @@ export const GastosPage: React.FC<GastosPageProps> = ({ openNewTrigger = 0 }) =>
             Control de Gastos y Compras 🧾
           </h1>
           <p className="text-sm text-[#6B7280]">
-            Anota en segundos tus compras de ingredientes, cajas, gas o delivery.
+            Anota en segundos tus compras de ingredientes, empaques o delivery.
           </p>
         </div>
 
@@ -191,7 +190,7 @@ export const GastosPage: React.FC<GastosPageProps> = ({ openNewTrigger = 0 }) =>
                 emoji: '🛍️',
                 titulo: 'Anota cada compra al momento',
                 detalle:
-                  'Toca "+ Registrar Gasto", elige la categoría (Ingredientes, Empaques, Gas, etc.) y escribe lo que gastaste en Bs. o $.',
+                  'Toca "+ Registrar Gasto", elige la categoría (Ingredientes, Empaques, Delivery u Otros) y escribe lo que gastaste en Bs. o $.',
               },
               {
                 emoji: '🔒',
@@ -320,7 +319,7 @@ export const GastosPage: React.FC<GastosPageProps> = ({ openNewTrigger = 0 }) =>
         <EmptyState
           type="expense"
           title="No hay gastos registrados en este filtro"
-          description="Cuando compres insumos, cajas, gas o pagues un delivery, regístralo aquí para conocer tu ganancia neta real."
+          description="Cuando compres insumos, cajas o pagues un delivery, regístralo aquí para conocer tu ganancia neta real."
           actionLabel="+ Registrar primer gasto"
           onAction={() => openModal()}
         />
@@ -340,7 +339,9 @@ export const GastosPage: React.FC<GastosPageProps> = ({ openNewTrigger = 0 }) =>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${CAT_COLORS[g.categoria]}`}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                        CAT_COLORS[g.categoria] || CAT_COLORS.Otros
+                      }`}
                     >
                       {g.categoria}
                     </span>

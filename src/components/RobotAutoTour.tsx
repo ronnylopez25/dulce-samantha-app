@@ -274,7 +274,7 @@ const SCRIPT: TourScriptStep[] = [
     id: 'gastos',
     titulo: 'Control de Gastos y Compras',
     subtitulo:
-      'En Gastos anotas tus compras de ingredientes, empaques o gas en segundos, guardando siempre la tasa exacta de ese día.',
+      'En Gastos anotas tus compras de ingredientes, empaques o delivery en segundos, guardando siempre la tasa exacta de ese día.',
     run: async (ctx) => {
       await ctx.navigate('gastos');
       await ctx.sleep(300);
@@ -283,7 +283,7 @@ const SCRIPT: TourScriptStep[] = [
       await ctx.typeTarget('gasto-desc', 'Compra de huevos y harina', 48);
       await ctx.typeTarget('gasto-monto', '520', 70);
       await ctx.speak(
-        'En Gastos y Compras anotas lo que gastas en ingredientes, cajas o gas en bolívares o dólares. Guardamos el gasto y el sistema lo clasifica solo por categoría.'
+        'En Gastos y Compras anotas lo que gastas en ingredientes, cajas o delivery en bolívares o dólares. Guardamos el gasto y el sistema lo clasifica solo por categoría.'
       );
       await ctx.clickTarget('gasto-guardar');
       await ctx.sleep(500);

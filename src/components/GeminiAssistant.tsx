@@ -463,7 +463,7 @@ export const GeminiAssistant: React.FC<GeminiAssistantProps> = ({
                 descripcion: String(args.descripcion || 'Creada por Asistente Dulce'),
                 porciones: '12 porciones',
                 tipo_costo_indirecto: 'porcentaje',
-                costo_indirecto_valor: 20,
+                costo_indirecto_valor: 0,
                 costo_empaque_usd: 1.5,
                 margen_ganancia_pct: 80,
                 precio_venta_manual_usd: precioUsd > 0 ? precioUsd : 20,

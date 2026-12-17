@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS public.recetas (
   descripcion TEXT DEFAULT '',
   porciones TEXT DEFAULT '1 torta',
   tipo_costo_indirecto TEXT NOT NULL DEFAULT 'porcentaje' CHECK (tipo_costo_indirecto IN ('porcentaje', 'fijo')),
-  costo_indirecto_valor NUMERIC(12, 4) NOT NULL DEFAULT 15 CHECK (costo_indirecto_valor >= 0),
+  costo_indirecto_valor NUMERIC(12, 4) NOT NULL DEFAULT 0 CHECK (costo_indirecto_valor >= 0),
   costo_empaque_usd NUMERIC(12, 4) NOT NULL DEFAULT 0 CHECK (costo_empaque_usd >= 0),
   margen_ganancia_pct NUMERIC(8, 2) NOT NULL DEFAULT 70 CHECK (margen_ganancia_pct >= 0),
   precio_venta_manual_usd NUMERIC(12, 2),
@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS public.gastos (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   fecha DATE NOT NULL DEFAULT CURRENT_DATE,
   categoria TEXT NOT NULL DEFAULT 'Ingredientes' CHECK (
-    categoria IN ('Ingredientes', 'Empaques', 'Gas/Servicios', 'Delivery/Transporte', 'Otros')
+    categoria IN ('Ingredientes', 'Empaques', 'Delivery/Transporte', 'Otros')
   ),
   descripcion TEXT NOT NULL,
   monto_usd NUMERIC(12, 2) NOT NULL CHECK (monto_usd > 0),

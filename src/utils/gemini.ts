@@ -310,10 +310,7 @@ export function inferCategoriaGasto(raw: string | undefined, desc: string): Cate
   if (n.includes('empaque') || n.includes('caja') || n.includes('base') || n.includes('lazo')) {
     return 'Empaques';
   }
-  if (n.includes('gas') || n.includes('luz') || n.includes('agua') || n.includes('servicio')) {
-    return 'Gas/Servicios';
-  }
-  if (n.includes('delivery') || n.includes('envio') || n.includes('transporte') || n.includes('gasolina')) {
+  if (n.includes('delivery') || n.includes('envio') || n.includes('transporte')) {
     return 'Delivery/Transporte';
   }
   if (

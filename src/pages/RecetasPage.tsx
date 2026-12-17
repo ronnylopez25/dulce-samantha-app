@@ -71,7 +71,7 @@ export const RecetasPage: React.FC = () => {
   const [recDesc, setRecDesc] = useState('');
   const [recPorciones, setRecPorciones] = useState('12-15 porciones');
   const [recTipoInd, setRecTipoInd] = useState<'porcentaje' | 'fijo'>('porcentaje');
-  const [recValInd, setRecValInd] = useState('20');
+  const [recValInd, setRecValInd] = useState('0');
   const [recEmpaque, setRecEmpaque] = useState('1.5');
   const [recMargen, setRecMargen] = useState('80');
   const [recUsarManual, setRecUsarManual] = useState(false);
@@ -149,7 +149,7 @@ export const RecetasPage: React.FC = () => {
       setRecDesc('');
       setRecPorciones('12-15 porciones');
       setRecTipoInd('porcentaje');
-      setRecValInd('20');
+      setRecValInd('0');
       setRecEmpaque('1.50');
       setRecMargen('80');
       setRecUsarManual(false);
@@ -279,7 +279,7 @@ export const RecetasPage: React.FC = () => {
                 emoji: '🎂',
                 titulo: '2. Arma tus recetas',
                 detalle:
-                  'Crea cada torta, pon cuántos gramos o unidades lleva, suma gas/luz/empaque y elige tu margen de ganancia (o pon tu precio final).',
+                  'Crea cada torta, pon cuántos gramos o unidades lleva, suma el empaque y elige tu margen de ganancia (o pon tu precio final).',
               },
               {
                 emoji: '⚖️',
@@ -471,18 +471,23 @@ export const RecetasPage: React.FC = () => {
                           </span>
                         </div>
                       ))}
-                      <div className="flex items-center justify-between text-xs py-1 text-[#6B7280]">
-                        <span>
-                          • Indirectos (gas, luz, mano de obra{' '}
-                          {receta.tipo_costo_indirecto === 'porcentaje'
-                            ? `${receta.costo_indirecto_valor}%`
-                            : 'fijo'}
-                          ) + Empaque
-                        </span>
-                        <span className="font-semibold">
-                          {formatUSD(calc.costoIndirectoUsd + calc.costoEmpaqueUsd)}
-                        </span>
-                      </div>
+                      {(calc.costoIndirectoUsd > 0 || calc.costoEmpaqueUsd > 0) && (
+                        <div className="flex items-center justify-between text-xs py-1 text-[#6B7280]">
+                          <span>
+                            •{' '}
+                            {calc.costoIndirectoUsd > 0
+                              ? `Mano de obra / extras (${
+                                  receta.tipo_costo_indirecto === 'porcentaje'
+                                    ? `${receta.costo_indirecto_valor}%`
+                                    : 'fijo'
+                                }) + Empaque`
+                              : 'Empaque / Caja / Base'}
+                          </span>
+                          <span className="font-semibold">
+                            {formatUSD(calc.costoIndirectoUsd + calc.costoEmpaqueUsd)}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -876,7 +881,7 @@ export const RecetasPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-bold text-[#374151] mb-1">
-                Gas / Luz / Mano de obra
+                Mano de obra / Extras (opc.)
               </label>
               <div className="flex gap-1.5">
                 <select

@@ -21,7 +21,7 @@ const MANUAL_SECTIONS: ManualSection[] = [
     items: [
       'En la pestaña "Ingredientes" ya tienes 20 insumos esenciales de repostería con precios estimados (harina, huevos, azúcar, queso, mantequilla, cacao, cajas, bases, etc.).',
       'Si un ingrediente sube o baja de precio, solo editas ese precio una vez y todas las recetas que lo usan se actualizan solas.',
-      'En "Recetas / Catálogo" creas cada torta, agregas sus ingredientes, costos indirectos (gas/luz/mano de obra) y margen de ganancia.',
+      'En "Recetas / Catálogo" creas cada torta, agregas sus ingredientes, empaque y margen de ganancia.',
       'Usa el Escalador Rápido (0.5x, 1x, 1.5x, 2x) para saber al instante cuánto cuesta hacer media torta o el doble sin duplicar recetas.',
     ],
   },
@@ -38,7 +38,7 @@ const MANUAL_SECTIONS: ManualSection[] = [
   {
     title: '4. GASTOS, CLIENTES Y CUENTAS POR COBRAR',
     items: [
-      'En "Gastos y Compras" registra compras de mercado, empaques, gas o delivery en segundos, en Bs. o $.',
+      'En "Gastos y Compras" registra compras de mercado, empaques o delivery en segundos, en Bs. o $.',
       'En "Clientes y Cobros" consulta tu directorio, historial de pedidos y usa la pestaña "Por Cobrar" para ver quién tiene saldo pendiente y enviar recordatorios por WhatsApp.',
     ],
   },
