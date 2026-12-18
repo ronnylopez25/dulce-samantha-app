@@ -1,7 +1,26 @@
-node_modules
-dist
-dist-ssr
-*.local
+# Dependencias y compilación
+node_modules/
+dist/
+dist-ssr/
+build/
+vendor/
+
+# Variables de entorno y credenciales (NUNCA subir claves reales)
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+secrets/
+
+# Archivos de sistema e IDE
+*.local
 .DS_Store
+Thumbs.db
+.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
